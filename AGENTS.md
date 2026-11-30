@@ -1,6 +1,6 @@
 # Hakcathon Backend
 
-NestJS 11 project. Express adapter.
+NestJS 12 project. Express adapter.
 
 ## Stack
 
@@ -40,6 +40,7 @@ patterns and architecture decisions, not generic Node.js approaches.
 - Mark infrastructure modules @Global() and import once in AppModule
 - Feature modules go in src/module/<name>/
 - Shared guards, interceptors, decorators go in src/common/
+- Shared pure logic goes in src/common/<name>/ (for example the scoring math used by both judging and results); keep one copy so features cannot drift
 - Use Nest CLI: nest g module / nest g service / nest g controller
 - Relative imports end in `.js` because the project is ESM with `nodenext` module resolution
 

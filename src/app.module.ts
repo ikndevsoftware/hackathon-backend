@@ -9,11 +9,15 @@ import { AuthModule } from '@thallesp/nestjs-better-auth';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { auth } from './lib/auth/auth.js';
-import { buildArcjetRules, type ArcjetMode } from './lib/arcjet/arcjet.rules.js';
+import {
+  buildArcjetRules,
+  type ArcjetMode,
+} from './lib/arcjet/arcjet.rules.js';
 import { PrismaModule } from './lib/database/prisma.module.js';
 import { HackathonModule } from './module/hackathon/hackathon.module.js';
 import { JudgingModule } from './module/judging/judging.module.js';
 import { ProjectModule } from './module/project/project.module.js';
+import { ResultsModule } from './module/results/results.module.js';
 import { UserModule } from './module/user/user.module.js';
 
 const arcjetMode: ArcjetMode =
@@ -32,6 +36,7 @@ const arcjetMode: ArcjetMode =
     HackathonModule,
     ProjectModule,
     JudgingModule,
+    ResultsModule,
   ],
   controllers: [AppController],
   providers: [

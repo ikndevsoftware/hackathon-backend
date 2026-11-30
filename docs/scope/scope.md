@@ -16,8 +16,8 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 3 | Join flow | Already built | existing |
 | 4 | Platform plumbing | Already built | existing |
 | 5 | Project submissions | Slice 1 | done |
-| 6 | Judging and scoring | Slice 1 | in-progress |
-| 7 | Results and standings | Slice 1 | planned |
+| 6 | Judging and scoring | Slice 1 | done |
+| 7 | Results and standings | Slice 1 | in-progress |
 | 8 | Admin access and event setup | Slice 2 | planned |
 | 9 | Join safeguards and capacity | Slice 2 | planned |
 | 10 | Email notifications | Slice 3 | planned |
@@ -53,7 +53,7 @@ code in `src/module/project/`
   - [x] Publish, unpublish, delete, satisfies AC-8 and AC-9
   - [x] Hackathon delete block and smoke pass, satisfies AC-10 and AC-1 through AC-12
 
-### 6. Judging and scoring · in-progress
+### 6. Judging and scoring · done
 Organizers define criteria with weights, assign judges, and judges score each project. This closes the loop from a submission to a comparable score.
 **Done when:** an organizer sets criteria and judges, a judge scores every project once per criterion, and each project shows a weighted total.
 Spec: [0002](../specs/0002-judging-and-scoring/index.md)
@@ -66,10 +66,17 @@ code in `src/module/judging/`
   - [x] Freeze, lock, and delete guards, satisfies AC-3, AC-6, AC-13, AC-14, AC-15, AC-16
   - [x] Smoke pass, satisfies AC-1 through AC-17
 
-### 7. Results and standings · needs a decision
+### 7. Results and standings · in-progress
 Organizers publish the final order so participants and organizers see winners and ranks. Results stay hidden until they are published.
 **Done when:** an organizer publishes results, participants see their rank and the winners, and nothing is visible before that.
-- [ ] Design it (spec): `/architect results and standings`
+Spec: [0003](../specs/0003-results-and-standings/index.md)
+code in `src/module/results/`
+- [x] Design it (spec): `/architect results and standings`
+- [x] Build it: `/develop results and standings`
+  - [x] Schema and shared scoring helper, satisfies AC-3 and AC-7
+  - [x] Author standings thread, satisfies AC-1, AC-2, AC-6, AC-7 and AC-9
+  - [x] Publish and participant results, satisfies AC-3, AC-4, AC-5, AC-6, AC-8, AC-10 and AC-11
+  - [x] Smoke pass, satisfies AC-1 through AC-11
 
 ## Slice 2: Run a real event
 

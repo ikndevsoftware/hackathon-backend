@@ -5,6 +5,11 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
+import {
+  computeProjectScore,
+  round2,
+  weightedScore,
+} from '../../common/scoring/scoring.js';
 import { Prisma } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../lib/database/prisma.service.js';
 import { AssignJudgeDto } from './dto/assign-judge.dto.js';
@@ -138,11 +143,7 @@ export class JudgingService {
     });
   }
 
-  async assignJudge(
-    hackathonId: string,
-    dto: AssignJudgeDto,
-    userId: string,
-  ) {
+  async assignJudge(hackathonId: string, dto: AssignJudgeDto, userId: string) {
     const hackathon = await this.requireHackathon(hackathonId);
     this.requireAuthor(hackathon, userId);
 
@@ -226,11 +227,7 @@ export class JudgingService {
     }));
   }
 
-  async removeJudge(
-    hackathonId: string,
-    judgeUserId: string,
-    userId: string,
-  ) {
+  async removeJudge(hackathonId: string, judgeUserId: string, userId: string) {
     const hackathon = await this.requireHackathon(hackathonId);
     this.requireAuthor(hackathon, userId);
 
@@ -347,9 +344,7 @@ export class JudgingService {
     });
 
     if (criteria.length === 0) {
-      throw new BadRequestException(
-        'This hackathon has no criteria to score',
-      );
+      throw new BadRequestException('This hackathon has no criteria to score');
     }
 
     this.assertCompleteScoreSet(criteria, dto);
@@ -464,22 +459,11 @@ export class JudgingService {
 
     const scoresByJudge = this.groupScoresByJudge(validScores);
 
-    const judgeTotals = judgeIds
-      .map((judgeId) =>
-        this.weightedScore(scoresByJudge.get(judgeId), criteria),
-      )
-      .filter((total): total is number => total !== null);
-
-    const projectTotal =
-      judgeTotals.length > 0
-        ? this.round2(
-            judgeTotals.reduce((sum, total) => sum + total, 0) /
-              judgeTotals.length,
-          )
-        : null;
-
-    const incomplete =
-      judgeIds.length === 0 || judgeTotals.length !== judgeIds.length;
+    const { total: projectTotal, incomplete } = computeProjectScore(
+      criteria,
+      judgeIds,
+      validScores,
+    );
 
     const toRow = (score: ScoreRow) => {
       const criterion = criterionById.get(score.criterionId)!;
@@ -503,13 +487,13 @@ export class JudgingService {
       };
     }
 
-    const ownTotal = this.weightedScore(scoresByJudge.get(userId), criteria);
+    const ownTotal = weightedScore(scoresByJudge.get(userId), criteria);
 
     return {
       scores: validScores
         .filter((score) => score.judgeId === userId)
         .map(toRow),
-      total: ownTotal === null ? null : this.round2(ownTotal),
+      total: ownTotal === null ? null : round2(ownTotal),
       incomplete,
     };
   }
@@ -563,9 +547,7 @@ export class JudgingService {
     dto: SubmitScoresDto,
   ) {
     const criterionIds = new Set(criteria.map((criterion) => criterion.id));
-    const incomingIds = new Set(
-      dto.scores.map((score) => score.criterionId),
-    );
+    const incomingIds = new Set(dto.scores.map((score) => score.criterionId));
 
     const hasEveryCriterion = criteria.every((criterion) =>
       incomingIds.has(criterion.id),
@@ -623,36 +605,6 @@ export class JudgingService {
     }
 
     return byJudge;
-  }
-
-  private weightedScore(
-    values: Map<string, number> | undefined,
-    criteria: { id: string; weight: number }[],
-  ) {
-    if (!values || criteria.length === 0 || values.size !== criteria.length) {
-      return null;
-    }
-
-    const totalWeight = criteria.reduce(
-      (sum, criterion) => sum + criterion.weight,
-      0,
-    );
-
-    if (totalWeight === 0) {
-      return null;
-    }
-
-    const weightedSum = criteria.reduce(
-      (sum, criterion) =>
-        sum + (values.get(criterion.id) ?? 0) * criterion.weight,
-      0,
-    );
-
-    return weightedSum / totalWeight;
-  }
-
-  private round2(value: number) {
-    return Math.round(value * 100) / 100;
   }
 
   private async listJudgeIds(hackathonId: string) {

@@ -147,6 +147,7 @@ export const HackathonScalarFieldEnum = {
   isActive: 'isActive',
   authorId: 'authorId',
   scoringLockedAt: 'scoringLockedAt',
+  resultsPublishedAt: 'resultsPublishedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
