@@ -7,6 +7,7 @@ import {
 } from '@nestjs/common';
 import { Prisma } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../lib/database/prisma.service.js';
+import { MailService } from '../../lib/mail/mail.service.js';
 import { CreateProjectDto } from './dto/create-project.dto.js';
 import { UpdateProjectDto } from './dto/update-project.dto.js';
 
@@ -22,7 +23,10 @@ const projectInclude = {
 
 @Injectable()
 export class ProjectService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly mail: MailService,
+  ) {}
 
   async create(hackathonId: string, dto: CreateProjectDto, userId: string) {
     const hackathon = await this.requireHackathon(hackathonId);
@@ -129,33 +133,94 @@ export class ProjectService {
   }
 
   async publish(hackathonId: string, projectId: string, userId: string) {
-    return this.setStatus(hackathonId, projectId, userId, 'PUBLISHED');
+    const existing = await this.requireEditableProject(
+      hackathonId,
+      projectId,
+      userId,
+    );
+
+    const isFirstPublish = existing.publishedAt === null;
+
+    const project = await this.prisma.project.update({
+      where: { id: projectId },
+      data: {
+        status: 'PUBLISHED',
+        ...(isFirstPublish ? { publishedAt: new Date() } : {}),
+      },
+      include: projectInclude,
+    });
+
+    if (isFirstPublish) {
+      void this.dispatchPublishMail(project, existing.hackathon.name);
+    }
+
+    return project;
+  }
+
+  private async dispatchPublishMail(
+    project: {
+      title: string;
+      user: { id: string; name: string; email: string };
+    },
+    hackathonName: string,
+  ) {
+    try {
+      this.mail.sendSubmissionConfirmation({
+        to: project.user.email,
+        userId: project.user.id,
+        name: project.user.name,
+        projectTitle: project.title,
+        hackathonName,
+      });
+
+      const admins = await this.prisma.user.findMany({
+        where: { role: 'ADMIN' },
+        select: { id: true, email: true },
+      });
+
+      this.mail.notifyAdminsNewSubmission({
+        admins,
+        projectTitle: project.title,
+        hackathonName,
+      });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+
+      console.error(
+        `[mail] failed type=submission-confirmation userId=${project.user.id} error=${message}`,
+      );
+    }
   }
 
   async unpublish(hackathonId: string, projectId: string, userId: string) {
-    return this.setStatus(hackathonId, projectId, userId, 'DRAFT');
-  }
+    const project = await this.requireOwnedProject(
+      hackathonId,
+      projectId,
+      userId,
+    );
 
-  async remove(hackathonId: string, projectId: string, userId: string) {
-    await this.requireEditableProject(hackathonId, projectId, userId);
+    await this.assertNoScores(project.id, 'unpublish');
+    this.assertBeforeEndDate(project.hackathon.endDate);
 
-    return this.prisma.project.delete({
+    return this.prisma.project.update({
       where: { id: projectId },
+      data: { status: 'DRAFT' },
       include: projectInclude,
     });
   }
 
-  private async setStatus(
-    hackathonId: string,
-    projectId: string,
-    userId: string,
-    status: 'DRAFT' | 'PUBLISHED',
-  ) {
-    await this.requireEditableProject(hackathonId, projectId, userId);
+  async remove(hackathonId: string, projectId: string, userId: string) {
+    const project = await this.requireOwnedProject(
+      hackathonId,
+      projectId,
+      userId,
+    );
 
-    return this.prisma.project.update({
+    await this.assertNoScores(project.id, 'delete');
+    this.assertBeforeEndDate(project.hackathon.endDate);
+
+    return this.prisma.project.delete({
       where: { id: projectId },
-      data: { status },
       include: projectInclude,
     });
   }
@@ -179,6 +244,22 @@ export class ProjectService {
     projectId: string,
     userId: string,
   ) {
+    const project = await this.requireOwnedProject(
+      hackathonId,
+      projectId,
+      userId,
+    );
+
+    this.assertBeforeEndDate(project.hackathon.endDate);
+
+    return project;
+  }
+
+  private async requireOwnedProject(
+    hackathonId: string,
+    projectId: string,
+    userId: string,
+  ) {
     const project = await this.prisma.project.findUnique({
       where: { id: projectId },
       include: { hackathon: true },
@@ -192,11 +273,30 @@ export class ProjectService {
       throw new ForbiddenException('You can only change your own project');
     }
 
-    if (project.hackathon.endDate.getTime() <= Date.now()) {
+    return project;
+  }
+
+  private assertBeforeEndDate(endDate: Date) {
+    if (endDate.getTime() <= Date.now()) {
       throw new BadRequestException('This hackathon has already ended');
     }
+  }
 
-    return project;
+  private async assertNoScores(
+    projectId: string,
+    action: 'unpublish' | 'delete',
+  ) {
+    const scoreCount = await this.prisma.score.count({
+      where: { projectId },
+    });
+
+    if (scoreCount > 0) {
+      throw new ConflictException(
+        action === 'delete'
+          ? 'Cannot delete a project that already has scores'
+          : 'Cannot unpublish a project that already has scores',
+      );
+    }
   }
 
   private isAdmin(role?: string | string[]) {

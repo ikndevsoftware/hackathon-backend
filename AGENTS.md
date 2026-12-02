@@ -1,6 +1,29 @@
 # Hakcathon Backend
 
-NestJS 11 project. Express adapter.
+NestJS 12 project. Express adapter.
+
+## Stack
+
+- **Language / Runtime**: TypeScript 6 on Node 24, ESM (`"type": "module"`, `nodenext`)
+- **Framework**: NestJS 12 with the Express adapter
+- **Key dependencies**: Prisma 7 on PostgreSQL through `@prisma/adapter-pg`, Better Auth through `@thallesp/nestjs-better-auth`, Arcjet through `@arcjet/nest`, `class-validator` and `class-transformer`
+- **Package manager**: pnpm
+
+## Build approach
+
+Tracer Bullet: each feature is a narrow, real thread through the whole stack before the next one starts.
+
+## Commands
+
+```bash
+pnpm install        # install
+pnpm start:dev      # dev server
+pnpm build          # build
+pnpm lint           # lint
+pnpm test           # test
+pnpm db:generate    # regenerate the Prisma client
+pnpm db:migrate     # apply a migration
+```
 
 ## Stack
 
@@ -40,6 +63,7 @@ patterns and architecture decisions, not generic Node.js approaches.
 - Mark infrastructure modules @Global() and import once in AppModule
 - Feature modules go in src/module/<name>/
 - Shared guards, interceptors, decorators go in src/common/
+- Shared pure logic goes in src/common/<name>/ (for example the scoring math used by both judging and results); keep one copy so features cannot drift
 - Use Nest CLI: nest g module / nest g service / nest g controller
 - Relative imports end in `.js` because the project is ESM with `nodenext` module resolution
 

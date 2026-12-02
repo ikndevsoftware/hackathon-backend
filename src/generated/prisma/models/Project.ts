@@ -33,6 +33,7 @@ export type ProjectMinAggregateOutputType = {
   repoUrl: string | null
   demoUrl: string | null
   status: $Enums.ProjectStatus | null
+  publishedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -46,6 +47,7 @@ export type ProjectMaxAggregateOutputType = {
   repoUrl: string | null
   demoUrl: string | null
   status: $Enums.ProjectStatus | null
+  publishedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -59,6 +61,7 @@ export type ProjectCountAggregateOutputType = {
   repoUrl: number
   demoUrl: number
   status: number
+  publishedAt: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -74,6 +77,7 @@ export type ProjectMinAggregateInputType = {
   repoUrl?: true
   demoUrl?: true
   status?: true
+  publishedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -87,6 +91,7 @@ export type ProjectMaxAggregateInputType = {
   repoUrl?: true
   demoUrl?: true
   status?: true
+  publishedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -100,6 +105,7 @@ export type ProjectCountAggregateInputType = {
   repoUrl?: true
   demoUrl?: true
   status?: true
+  publishedAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -186,6 +192,7 @@ export type ProjectGroupByOutputType = {
   repoUrl: string
   demoUrl: string | null
   status: $Enums.ProjectStatus
+  publishedAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: ProjectCountAggregateOutputType | null
@@ -220,10 +227,12 @@ export type ProjectWhereInput = {
   repoUrl?: Prisma.StringFilter<"Project"> | string
   demoUrl?: Prisma.StringNullableFilter<"Project"> | string | null
   status?: Prisma.EnumProjectStatusFilter<"Project"> | $Enums.ProjectStatus
+  publishedAt?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   hackathon?: Prisma.XOR<Prisma.HackathonScalarRelationFilter, Prisma.HackathonWhereInput>
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  scores?: Prisma.ScoreListRelationFilter
 }
 
 export type ProjectOrderByWithRelationInput = {
@@ -235,10 +244,12 @@ export type ProjectOrderByWithRelationInput = {
   repoUrl?: Prisma.SortOrder
   demoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  publishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   hackathon?: Prisma.HackathonOrderByWithRelationInput
   user?: Prisma.UserOrderByWithRelationInput
+  scores?: Prisma.ScoreOrderByRelationAggregateInput
 }
 
 export type ProjectWhereUniqueInput = Prisma.AtLeast<{
@@ -254,10 +265,12 @@ export type ProjectWhereUniqueInput = Prisma.AtLeast<{
   repoUrl?: Prisma.StringFilter<"Project"> | string
   demoUrl?: Prisma.StringNullableFilter<"Project"> | string | null
   status?: Prisma.EnumProjectStatusFilter<"Project"> | $Enums.ProjectStatus
+  publishedAt?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   hackathon?: Prisma.XOR<Prisma.HackathonScalarRelationFilter, Prisma.HackathonWhereInput>
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  scores?: Prisma.ScoreListRelationFilter
 }, "id" | "hackathonId_userId">
 
 export type ProjectOrderByWithAggregationInput = {
@@ -269,6 +282,7 @@ export type ProjectOrderByWithAggregationInput = {
   repoUrl?: Prisma.SortOrder
   demoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
+  publishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.ProjectCountOrderByAggregateInput
@@ -288,6 +302,7 @@ export type ProjectScalarWhereWithAggregatesInput = {
   repoUrl?: Prisma.StringWithAggregatesFilter<"Project"> | string
   demoUrl?: Prisma.StringNullableWithAggregatesFilter<"Project"> | string | null
   status?: Prisma.EnumProjectStatusWithAggregatesFilter<"Project"> | $Enums.ProjectStatus
+  publishedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Project"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Project"> | Date | string
 }
@@ -299,10 +314,12 @@ export type ProjectCreateInput = {
   repoUrl: string
   demoUrl?: string | null
   status?: $Enums.ProjectStatus
+  publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   hackathon: Prisma.HackathonCreateNestedOneWithoutProjectsInput
   user: Prisma.UserCreateNestedOneWithoutProjectsInput
+  scores?: Prisma.ScoreCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateInput = {
@@ -314,8 +331,10 @@ export type ProjectUncheckedCreateInput = {
   repoUrl: string
   demoUrl?: string | null
   status?: $Enums.ProjectStatus
+  publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  scores?: Prisma.ScoreUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUpdateInput = {
@@ -325,10 +344,12 @@ export type ProjectUpdateInput = {
   repoUrl?: Prisma.StringFieldUpdateOperationsInput | string
   demoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   hackathon?: Prisma.HackathonUpdateOneRequiredWithoutProjectsNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutProjectsNestedInput
+  scores?: Prisma.ScoreUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateInput = {
@@ -340,8 +361,10 @@ export type ProjectUncheckedUpdateInput = {
   repoUrl?: Prisma.StringFieldUpdateOperationsInput | string
   demoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  scores?: Prisma.ScoreUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectCreateManyInput = {
@@ -353,6 +376,7 @@ export type ProjectCreateManyInput = {
   repoUrl: string
   demoUrl?: string | null
   status?: $Enums.ProjectStatus
+  publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -364,6 +388,7 @@ export type ProjectUpdateManyMutationInput = {
   repoUrl?: Prisma.StringFieldUpdateOperationsInput | string
   demoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -377,6 +402,7 @@ export type ProjectUncheckedUpdateManyInput = {
   repoUrl?: Prisma.StringFieldUpdateOperationsInput | string
   demoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -405,6 +431,7 @@ export type ProjectCountOrderByAggregateInput = {
   repoUrl?: Prisma.SortOrder
   demoUrl?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  publishedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -418,6 +445,7 @@ export type ProjectMaxOrderByAggregateInput = {
   repoUrl?: Prisma.SortOrder
   demoUrl?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  publishedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -431,8 +459,14 @@ export type ProjectMinOrderByAggregateInput = {
   repoUrl?: Prisma.SortOrder
   demoUrl?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  publishedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type ProjectScalarRelationFilter = {
+  is?: Prisma.ProjectWhereInput
+  isNot?: Prisma.ProjectWhereInput
 }
 
 export type ProjectCreateNestedManyWithoutUserInput = {
@@ -523,6 +557,20 @@ export type EnumProjectStatusFieldUpdateOperationsInput = {
   set?: $Enums.ProjectStatus
 }
 
+export type ProjectCreateNestedOneWithoutScoresInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutScoresInput, Prisma.ProjectUncheckedCreateWithoutScoresInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutScoresInput
+  connect?: Prisma.ProjectWhereUniqueInput
+}
+
+export type ProjectUpdateOneRequiredWithoutScoresNestedInput = {
+  create?: Prisma.XOR<Prisma.ProjectCreateWithoutScoresInput, Prisma.ProjectUncheckedCreateWithoutScoresInput>
+  connectOrCreate?: Prisma.ProjectCreateOrConnectWithoutScoresInput
+  upsert?: Prisma.ProjectUpsertWithoutScoresInput
+  connect?: Prisma.ProjectWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProjectUpdateToOneWithWhereWithoutScoresInput, Prisma.ProjectUpdateWithoutScoresInput>, Prisma.ProjectUncheckedUpdateWithoutScoresInput>
+}
+
 export type ProjectCreateWithoutUserInput = {
   id?: string
   title: string
@@ -530,9 +578,11 @@ export type ProjectCreateWithoutUserInput = {
   repoUrl: string
   demoUrl?: string | null
   status?: $Enums.ProjectStatus
+  publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   hackathon: Prisma.HackathonCreateNestedOneWithoutProjectsInput
+  scores?: Prisma.ScoreCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutUserInput = {
@@ -543,8 +593,10 @@ export type ProjectUncheckedCreateWithoutUserInput = {
   repoUrl: string
   demoUrl?: string | null
   status?: $Enums.ProjectStatus
+  publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  scores?: Prisma.ScoreUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutUserInput = {
@@ -585,6 +637,7 @@ export type ProjectScalarWhereInput = {
   repoUrl?: Prisma.StringFilter<"Project"> | string
   demoUrl?: Prisma.StringNullableFilter<"Project"> | string | null
   status?: Prisma.EnumProjectStatusFilter<"Project"> | $Enums.ProjectStatus
+  publishedAt?: Prisma.DateTimeNullableFilter<"Project"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Project"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Project"> | Date | string
 }
@@ -596,9 +649,11 @@ export type ProjectCreateWithoutHackathonInput = {
   repoUrl: string
   demoUrl?: string | null
   status?: $Enums.ProjectStatus
+  publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutProjectsInput
+  scores?: Prisma.ScoreCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectUncheckedCreateWithoutHackathonInput = {
@@ -609,8 +664,10 @@ export type ProjectUncheckedCreateWithoutHackathonInput = {
   repoUrl: string
   demoUrl?: string | null
   status?: $Enums.ProjectStatus
+  publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  scores?: Prisma.ScoreUncheckedCreateNestedManyWithoutProjectInput
 }
 
 export type ProjectCreateOrConnectWithoutHackathonInput = {
@@ -639,6 +696,78 @@ export type ProjectUpdateManyWithWhereWithoutHackathonInput = {
   data: Prisma.XOR<Prisma.ProjectUpdateManyMutationInput, Prisma.ProjectUncheckedUpdateManyWithoutHackathonInput>
 }
 
+export type ProjectCreateWithoutScoresInput = {
+  id?: string
+  title: string
+  description?: string | null
+  repoUrl: string
+  demoUrl?: string | null
+  status?: $Enums.ProjectStatus
+  publishedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  hackathon: Prisma.HackathonCreateNestedOneWithoutProjectsInput
+  user: Prisma.UserCreateNestedOneWithoutProjectsInput
+}
+
+export type ProjectUncheckedCreateWithoutScoresInput = {
+  id?: string
+  hackathonId: string
+  userId: string
+  title: string
+  description?: string | null
+  repoUrl: string
+  demoUrl?: string | null
+  status?: $Enums.ProjectStatus
+  publishedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ProjectCreateOrConnectWithoutScoresInput = {
+  where: Prisma.ProjectWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutScoresInput, Prisma.ProjectUncheckedCreateWithoutScoresInput>
+}
+
+export type ProjectUpsertWithoutScoresInput = {
+  update: Prisma.XOR<Prisma.ProjectUpdateWithoutScoresInput, Prisma.ProjectUncheckedUpdateWithoutScoresInput>
+  create: Prisma.XOR<Prisma.ProjectCreateWithoutScoresInput, Prisma.ProjectUncheckedCreateWithoutScoresInput>
+  where?: Prisma.ProjectWhereInput
+}
+
+export type ProjectUpdateToOneWithWhereWithoutScoresInput = {
+  where?: Prisma.ProjectWhereInput
+  data: Prisma.XOR<Prisma.ProjectUpdateWithoutScoresInput, Prisma.ProjectUncheckedUpdateWithoutScoresInput>
+}
+
+export type ProjectUpdateWithoutScoresInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  repoUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  demoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  hackathon?: Prisma.HackathonUpdateOneRequiredWithoutProjectsNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutProjectsNestedInput
+}
+
+export type ProjectUncheckedUpdateWithoutScoresInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  hackathonId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  repoUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  demoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
 export type ProjectCreateManyUserInput = {
   id?: string
   hackathonId: string
@@ -647,6 +776,7 @@ export type ProjectCreateManyUserInput = {
   repoUrl: string
   demoUrl?: string | null
   status?: $Enums.ProjectStatus
+  publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -658,9 +788,11 @@ export type ProjectUpdateWithoutUserInput = {
   repoUrl?: Prisma.StringFieldUpdateOperationsInput | string
   demoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   hackathon?: Prisma.HackathonUpdateOneRequiredWithoutProjectsNestedInput
+  scores?: Prisma.ScoreUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutUserInput = {
@@ -671,8 +803,10 @@ export type ProjectUncheckedUpdateWithoutUserInput = {
   repoUrl?: Prisma.StringFieldUpdateOperationsInput | string
   demoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  scores?: Prisma.ScoreUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateManyWithoutUserInput = {
@@ -683,6 +817,7 @@ export type ProjectUncheckedUpdateManyWithoutUserInput = {
   repoUrl?: Prisma.StringFieldUpdateOperationsInput | string
   demoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -695,6 +830,7 @@ export type ProjectCreateManyHackathonInput = {
   repoUrl: string
   demoUrl?: string | null
   status?: $Enums.ProjectStatus
+  publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -706,9 +842,11 @@ export type ProjectUpdateWithoutHackathonInput = {
   repoUrl?: Prisma.StringFieldUpdateOperationsInput | string
   demoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutProjectsNestedInput
+  scores?: Prisma.ScoreUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateWithoutHackathonInput = {
@@ -719,8 +857,10 @@ export type ProjectUncheckedUpdateWithoutHackathonInput = {
   repoUrl?: Prisma.StringFieldUpdateOperationsInput | string
   demoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  scores?: Prisma.ScoreUncheckedUpdateManyWithoutProjectNestedInput
 }
 
 export type ProjectUncheckedUpdateManyWithoutHackathonInput = {
@@ -731,10 +871,40 @@ export type ProjectUncheckedUpdateManyWithoutHackathonInput = {
   repoUrl?: Prisma.StringFieldUpdateOperationsInput | string
   demoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProjectStatusFieldUpdateOperationsInput | $Enums.ProjectStatus
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+
+/**
+ * Count Type ProjectCountOutputType
+ */
+
+export type ProjectCountOutputType = {
+  scores: number
+}
+
+export type ProjectCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  scores?: boolean | ProjectCountOutputTypeCountScoresArgs
+}
+
+/**
+ * ProjectCountOutputType without action
+ */
+export type ProjectCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProjectCountOutputType
+   */
+  select?: Prisma.ProjectCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * ProjectCountOutputType without action
+ */
+export type ProjectCountOutputTypeCountScoresArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ScoreWhereInput
+}
 
 
 export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -746,10 +916,13 @@ export type ProjectSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   repoUrl?: boolean
   demoUrl?: boolean
   status?: boolean
+  publishedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   hackathon?: boolean | Prisma.HackathonDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  scores?: boolean | Prisma.Project$scoresArgs<ExtArgs>
+  _count?: boolean | Prisma.ProjectCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["project"]>
 
 export type ProjectSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -761,6 +934,7 @@ export type ProjectSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   repoUrl?: boolean
   demoUrl?: boolean
   status?: boolean
+  publishedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   hackathon?: boolean | Prisma.HackathonDefaultArgs<ExtArgs>
@@ -776,6 +950,7 @@ export type ProjectSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   repoUrl?: boolean
   demoUrl?: boolean
   status?: boolean
+  publishedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   hackathon?: boolean | Prisma.HackathonDefaultArgs<ExtArgs>
@@ -791,14 +966,17 @@ export type ProjectSelectScalar = {
   repoUrl?: boolean
   demoUrl?: boolean
   status?: boolean
+  publishedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "hackathonId" | "userId" | "title" | "description" | "repoUrl" | "demoUrl" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
+export type ProjectOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "hackathonId" | "userId" | "title" | "description" | "repoUrl" | "demoUrl" | "status" | "publishedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["project"]>
 export type ProjectInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   hackathon?: boolean | Prisma.HackathonDefaultArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  scores?: boolean | Prisma.Project$scoresArgs<ExtArgs>
+  _count?: boolean | Prisma.ProjectCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ProjectIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   hackathon?: boolean | Prisma.HackathonDefaultArgs<ExtArgs>
@@ -814,6 +992,7 @@ export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   objects: {
     hackathon: Prisma.$HackathonPayload<ExtArgs>
     user: Prisma.$UserPayload<ExtArgs>
+    scores: Prisma.$ScorePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -824,6 +1003,7 @@ export type $ProjectPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     repoUrl: string
     demoUrl: string | null
     status: $Enums.ProjectStatus
+    publishedAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["project"]>
@@ -1222,6 +1402,7 @@ export interface Prisma__ProjectClient<T, Null = never, ExtArgs extends runtime.
   readonly [Symbol.toStringTag]: "PrismaPromise"
   hackathon<T extends Prisma.HackathonDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.HackathonDefaultArgs<ExtArgs>>): Prisma.Prisma__HackathonClient<runtime.Types.Result.GetResult<Prisma.$HackathonPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  scores<T extends Prisma.Project$scoresArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Project$scoresArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ScorePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1259,6 +1440,7 @@ export interface ProjectFieldRefs {
   readonly repoUrl: Prisma.FieldRef<"Project", 'String'>
   readonly demoUrl: Prisma.FieldRef<"Project", 'String'>
   readonly status: Prisma.FieldRef<"Project", 'ProjectStatus'>
+  readonly publishedAt: Prisma.FieldRef<"Project", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Project", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Project", 'DateTime'>
 }
@@ -1659,6 +1841,30 @@ export type ProjectDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Limit how many Projects to delete.
    */
   limit?: number
+}
+
+/**
+ * Project.scores
+ */
+export type Project$scoresArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Score
+   */
+  select?: Prisma.ScoreSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Score
+   */
+  omit?: Prisma.ScoreOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ScoreInclude<ExtArgs> | null
+  where?: Prisma.ScoreWhereInput
+  orderBy?: Prisma.ScoreOrderByWithRelationInput | Prisma.ScoreOrderByWithRelationInput[]
+  cursor?: Prisma.ScoreWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ScoreScalarFieldEnum | Prisma.ScoreScalarFieldEnum[]
 }
 
 /**
