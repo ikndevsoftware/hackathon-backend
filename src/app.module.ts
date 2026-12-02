@@ -14,6 +14,7 @@ import {
   type ArcjetMode,
 } from './lib/arcjet/arcjet.rules.js';
 import { PrismaModule } from './lib/database/prisma.module.js';
+import { MailModule } from './lib/mail/mail.module.js';
 import { HackathonModule } from './module/hackathon/hackathon.module.js';
 import { JudgingModule } from './module/judging/judging.module.js';
 import { ProjectModule } from './module/project/project.module.js';
@@ -32,6 +33,7 @@ const arcjetMode: ArcjetMode =
     }),
     AuthModule.forRoot({ auth }),
     PrismaModule,
+    MailModule,
     UserModule,
     HackathonModule,
     ProjectModule,

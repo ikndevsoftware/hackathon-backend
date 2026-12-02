@@ -137,6 +137,7 @@ model Project {
   repoUrl     String
   demoUrl     String?
   status      ProjectStatus @default(DRAFT)
+  publishedAt DateTime?
   createdAt   DateTime      @default(now())
   updatedAt   DateTime      @updatedAt
   hackathon   Hackathon     @relation(fields: [hackathonId], references: [id], onDelete: Restrict)
