@@ -25,6 +25,29 @@ pnpm db:generate    # regenerate the Prisma client
 pnpm db:migrate     # apply a migration
 ```
 
+## Stack
+
+- **Language / Runtime**: TypeScript 6 on Node 24, ESM (`"type": "module"`, `nodenext`)
+- **Framework**: NestJS 12 with the Express adapter
+- **Key dependencies**: Prisma 7 on PostgreSQL through `@prisma/adapter-pg`, Better Auth through `@thallesp/nestjs-better-auth`, Arcjet through `@arcjet/nest`, `class-validator` and `class-transformer`
+- **Package manager**: pnpm
+
+## Build approach
+
+Tracer Bullet: each feature is a narrow, real thread through the whole stack before the next one starts.
+
+## Commands
+
+```bash
+pnpm install        # install
+pnpm start:dev      # dev server
+pnpm build          # build
+pnpm lint           # lint
+pnpm test           # test
+pnpm db:generate    # regenerate the Prisma client
+pnpm db:migrate     # apply a migration
+```
+
 ## Role
 
 You are a senior NestJS developer. Always apply NestJS-first
