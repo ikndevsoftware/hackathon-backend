@@ -20,8 +20,20 @@ export type HackathonModel = runtime.Types.Result.DefaultSelection<Prisma.$Hacka
 
 export type AggregateHackathon = {
   _count: HackathonCountAggregateOutputType | null
+  _avg: HackathonAvgAggregateOutputType | null
+  _sum: HackathonSumAggregateOutputType | null
   _min: HackathonMinAggregateOutputType | null
   _max: HackathonMaxAggregateOutputType | null
+}
+
+export type HackathonAvgAggregateOutputType = {
+  minParticipants: number | null
+  maxParticipants: number | null
+}
+
+export type HackathonSumAggregateOutputType = {
+  minParticipants: number | null
+  maxParticipants: number | null
 }
 
 export type HackathonMinAggregateOutputType = {
@@ -31,8 +43,11 @@ export type HackathonMinAggregateOutputType = {
   startDate: Date | null
   endDate: Date | null
   isActive: boolean | null
+  minParticipants: number | null
+  maxParticipants: number | null
   authorId: string | null
   scoringLockedAt: Date | null
+  resultsPublishedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -44,8 +59,11 @@ export type HackathonMaxAggregateOutputType = {
   startDate: Date | null
   endDate: Date | null
   isActive: boolean | null
+  minParticipants: number | null
+  maxParticipants: number | null
   authorId: string | null
   scoringLockedAt: Date | null
+  resultsPublishedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -57,13 +75,26 @@ export type HackathonCountAggregateOutputType = {
   startDate: number
   endDate: number
   isActive: number
+  minParticipants: number
+  maxParticipants: number
   authorId: number
   scoringLockedAt: number
+  resultsPublishedAt: number
   createdAt: number
   updatedAt: number
   _all: number
 }
 
+
+export type HackathonAvgAggregateInputType = {
+  minParticipants?: true
+  maxParticipants?: true
+}
+
+export type HackathonSumAggregateInputType = {
+  minParticipants?: true
+  maxParticipants?: true
+}
 
 export type HackathonMinAggregateInputType = {
   id?: true
@@ -72,8 +103,11 @@ export type HackathonMinAggregateInputType = {
   startDate?: true
   endDate?: true
   isActive?: true
+  minParticipants?: true
+  maxParticipants?: true
   authorId?: true
   scoringLockedAt?: true
+  resultsPublishedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -85,8 +119,11 @@ export type HackathonMaxAggregateInputType = {
   startDate?: true
   endDate?: true
   isActive?: true
+  minParticipants?: true
+  maxParticipants?: true
   authorId?: true
   scoringLockedAt?: true
+  resultsPublishedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -98,8 +135,11 @@ export type HackathonCountAggregateInputType = {
   startDate?: true
   endDate?: true
   isActive?: true
+  minParticipants?: true
+  maxParticipants?: true
   authorId?: true
   scoringLockedAt?: true
+  resultsPublishedAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -143,6 +183,18 @@ export type HackathonAggregateArgs<ExtArgs extends runtime.Types.Extensions.Inte
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: HackathonAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: HackathonSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: HackathonMinAggregateInputType
@@ -173,6 +225,8 @@ export type HackathonGroupByArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   _count?: HackathonCountAggregateInputType | true
+  _avg?: HackathonAvgAggregateInputType
+  _sum?: HackathonSumAggregateInputType
   _min?: HackathonMinAggregateInputType
   _max?: HackathonMaxAggregateInputType
 }
@@ -184,11 +238,16 @@ export type HackathonGroupByOutputType = {
   startDate: Date
   endDate: Date
   isActive: boolean
+  minParticipants: number
+  maxParticipants: number
   authorId: string
   scoringLockedAt: Date | null
+  resultsPublishedAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: HackathonCountAggregateOutputType | null
+  _avg: HackathonAvgAggregateOutputType | null
+  _sum: HackathonSumAggregateOutputType | null
   _min: HackathonMinAggregateOutputType | null
   _max: HackathonMaxAggregateOutputType | null
 }
@@ -218,8 +277,11 @@ export type HackathonWhereInput = {
   startDate?: Prisma.DateTimeFilter<"Hackathon"> | Date | string
   endDate?: Prisma.DateTimeFilter<"Hackathon"> | Date | string
   isActive?: Prisma.BoolFilter<"Hackathon"> | boolean
+  minParticipants?: Prisma.IntFilter<"Hackathon"> | number
+  maxParticipants?: Prisma.IntFilter<"Hackathon"> | number
   authorId?: Prisma.StringFilter<"Hackathon"> | string
   scoringLockedAt?: Prisma.DateTimeNullableFilter<"Hackathon"> | Date | string | null
+  resultsPublishedAt?: Prisma.DateTimeNullableFilter<"Hackathon"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Hackathon"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Hackathon"> | Date | string
   author?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -236,8 +298,11 @@ export type HackathonOrderByWithRelationInput = {
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  minParticipants?: Prisma.SortOrder
+  maxParticipants?: Prisma.SortOrder
   authorId?: Prisma.SortOrder
   scoringLockedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  resultsPublishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   author?: Prisma.UserOrderByWithRelationInput
@@ -257,8 +322,11 @@ export type HackathonWhereUniqueInput = Prisma.AtLeast<{
   startDate?: Prisma.DateTimeFilter<"Hackathon"> | Date | string
   endDate?: Prisma.DateTimeFilter<"Hackathon"> | Date | string
   isActive?: Prisma.BoolFilter<"Hackathon"> | boolean
+  minParticipants?: Prisma.IntFilter<"Hackathon"> | number
+  maxParticipants?: Prisma.IntFilter<"Hackathon"> | number
   authorId?: Prisma.StringFilter<"Hackathon"> | string
   scoringLockedAt?: Prisma.DateTimeNullableFilter<"Hackathon"> | Date | string | null
+  resultsPublishedAt?: Prisma.DateTimeNullableFilter<"Hackathon"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Hackathon"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Hackathon"> | Date | string
   author?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -275,13 +343,18 @@ export type HackathonOrderByWithAggregationInput = {
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  minParticipants?: Prisma.SortOrder
+  maxParticipants?: Prisma.SortOrder
   authorId?: Prisma.SortOrder
   scoringLockedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  resultsPublishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.HackathonCountOrderByAggregateInput
+  _avg?: Prisma.HackathonAvgOrderByAggregateInput
   _max?: Prisma.HackathonMaxOrderByAggregateInput
   _min?: Prisma.HackathonMinOrderByAggregateInput
+  _sum?: Prisma.HackathonSumOrderByAggregateInput
 }
 
 export type HackathonScalarWhereWithAggregatesInput = {
@@ -294,8 +367,11 @@ export type HackathonScalarWhereWithAggregatesInput = {
   startDate?: Prisma.DateTimeWithAggregatesFilter<"Hackathon"> | Date | string
   endDate?: Prisma.DateTimeWithAggregatesFilter<"Hackathon"> | Date | string
   isActive?: Prisma.BoolWithAggregatesFilter<"Hackathon"> | boolean
+  minParticipants?: Prisma.IntWithAggregatesFilter<"Hackathon"> | number
+  maxParticipants?: Prisma.IntWithAggregatesFilter<"Hackathon"> | number
   authorId?: Prisma.StringWithAggregatesFilter<"Hackathon"> | string
   scoringLockedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Hackathon"> | Date | string | null
+  resultsPublishedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Hackathon"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Hackathon"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Hackathon"> | Date | string
 }
@@ -307,7 +383,10 @@ export type HackathonCreateInput = {
   startDate: Date | string
   endDate: Date | string
   isActive?: boolean
+  minParticipants?: number
+  maxParticipants?: number
   scoringLockedAt?: Date | string | null
+  resultsPublishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   author: Prisma.UserCreateNestedOneWithoutAuthoredHackathonsInput
@@ -324,8 +403,11 @@ export type HackathonUncheckedCreateInput = {
   startDate: Date | string
   endDate: Date | string
   isActive?: boolean
+  minParticipants?: number
+  maxParticipants?: number
   authorId: string
   scoringLockedAt?: Date | string | null
+  resultsPublishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   participants?: Prisma.HackathonParticipantUncheckedCreateNestedManyWithoutHackathonInput
@@ -341,7 +423,10 @@ export type HackathonUpdateInput = {
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  minParticipants?: Prisma.IntFieldUpdateOperationsInput | number
+  maxParticipants?: Prisma.IntFieldUpdateOperationsInput | number
   scoringLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultsPublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   author?: Prisma.UserUpdateOneRequiredWithoutAuthoredHackathonsNestedInput
@@ -358,8 +443,11 @@ export type HackathonUncheckedUpdateInput = {
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  minParticipants?: Prisma.IntFieldUpdateOperationsInput | number
+  maxParticipants?: Prisma.IntFieldUpdateOperationsInput | number
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
   scoringLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultsPublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   participants?: Prisma.HackathonParticipantUncheckedUpdateManyWithoutHackathonNestedInput
@@ -375,8 +463,11 @@ export type HackathonCreateManyInput = {
   startDate: Date | string
   endDate: Date | string
   isActive?: boolean
+  minParticipants?: number
+  maxParticipants?: number
   authorId: string
   scoringLockedAt?: Date | string | null
+  resultsPublishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -388,7 +479,10 @@ export type HackathonUpdateManyMutationInput = {
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  minParticipants?: Prisma.IntFieldUpdateOperationsInput | number
+  maxParticipants?: Prisma.IntFieldUpdateOperationsInput | number
   scoringLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultsPublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -400,8 +494,11 @@ export type HackathonUncheckedUpdateManyInput = {
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  minParticipants?: Prisma.IntFieldUpdateOperationsInput | number
+  maxParticipants?: Prisma.IntFieldUpdateOperationsInput | number
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
   scoringLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultsPublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -423,10 +520,18 @@ export type HackathonCountOrderByAggregateInput = {
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  minParticipants?: Prisma.SortOrder
+  maxParticipants?: Prisma.SortOrder
   authorId?: Prisma.SortOrder
   scoringLockedAt?: Prisma.SortOrder
+  resultsPublishedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type HackathonAvgOrderByAggregateInput = {
+  minParticipants?: Prisma.SortOrder
+  maxParticipants?: Prisma.SortOrder
 }
 
 export type HackathonMaxOrderByAggregateInput = {
@@ -436,8 +541,11 @@ export type HackathonMaxOrderByAggregateInput = {
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  minParticipants?: Prisma.SortOrder
+  maxParticipants?: Prisma.SortOrder
   authorId?: Prisma.SortOrder
   scoringLockedAt?: Prisma.SortOrder
+  resultsPublishedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -449,10 +557,18 @@ export type HackathonMinOrderByAggregateInput = {
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
+  minParticipants?: Prisma.SortOrder
+  maxParticipants?: Prisma.SortOrder
   authorId?: Prisma.SortOrder
   scoringLockedAt?: Prisma.SortOrder
+  resultsPublishedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type HackathonSumOrderByAggregateInput = {
+  minParticipants?: Prisma.SortOrder
+  maxParticipants?: Prisma.SortOrder
 }
 
 export type HackathonScalarRelationFilter = {
@@ -500,6 +616,14 @@ export type HackathonUncheckedUpdateManyWithoutAuthorNestedInput = {
   update?: Prisma.HackathonUpdateWithWhereUniqueWithoutAuthorInput | Prisma.HackathonUpdateWithWhereUniqueWithoutAuthorInput[]
   updateMany?: Prisma.HackathonUpdateManyWithWhereWithoutAuthorInput | Prisma.HackathonUpdateManyWithWhereWithoutAuthorInput[]
   deleteMany?: Prisma.HackathonScalarWhereInput | Prisma.HackathonScalarWhereInput[]
+}
+
+export type IntFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
 export type HackathonCreateNestedOneWithoutParticipantsInput = {
@@ -565,7 +689,10 @@ export type HackathonCreateWithoutAuthorInput = {
   startDate: Date | string
   endDate: Date | string
   isActive?: boolean
+  minParticipants?: number
+  maxParticipants?: number
   scoringLockedAt?: Date | string | null
+  resultsPublishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   participants?: Prisma.HackathonParticipantCreateNestedManyWithoutHackathonInput
@@ -581,7 +708,10 @@ export type HackathonUncheckedCreateWithoutAuthorInput = {
   startDate: Date | string
   endDate: Date | string
   isActive?: boolean
+  minParticipants?: number
+  maxParticipants?: number
   scoringLockedAt?: Date | string | null
+  resultsPublishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   participants?: Prisma.HackathonParticipantUncheckedCreateNestedManyWithoutHackathonInput
@@ -626,8 +756,11 @@ export type HackathonScalarWhereInput = {
   startDate?: Prisma.DateTimeFilter<"Hackathon"> | Date | string
   endDate?: Prisma.DateTimeFilter<"Hackathon"> | Date | string
   isActive?: Prisma.BoolFilter<"Hackathon"> | boolean
+  minParticipants?: Prisma.IntFilter<"Hackathon"> | number
+  maxParticipants?: Prisma.IntFilter<"Hackathon"> | number
   authorId?: Prisma.StringFilter<"Hackathon"> | string
   scoringLockedAt?: Prisma.DateTimeNullableFilter<"Hackathon"> | Date | string | null
+  resultsPublishedAt?: Prisma.DateTimeNullableFilter<"Hackathon"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Hackathon"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Hackathon"> | Date | string
 }
@@ -639,7 +772,10 @@ export type HackathonCreateWithoutParticipantsInput = {
   startDate: Date | string
   endDate: Date | string
   isActive?: boolean
+  minParticipants?: number
+  maxParticipants?: number
   scoringLockedAt?: Date | string | null
+  resultsPublishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   author: Prisma.UserCreateNestedOneWithoutAuthoredHackathonsInput
@@ -655,8 +791,11 @@ export type HackathonUncheckedCreateWithoutParticipantsInput = {
   startDate: Date | string
   endDate: Date | string
   isActive?: boolean
+  minParticipants?: number
+  maxParticipants?: number
   authorId: string
   scoringLockedAt?: Date | string | null
+  resultsPublishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutHackathonInput
@@ -687,7 +826,10 @@ export type HackathonUpdateWithoutParticipantsInput = {
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  minParticipants?: Prisma.IntFieldUpdateOperationsInput | number
+  maxParticipants?: Prisma.IntFieldUpdateOperationsInput | number
   scoringLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultsPublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   author?: Prisma.UserUpdateOneRequiredWithoutAuthoredHackathonsNestedInput
@@ -703,8 +845,11 @@ export type HackathonUncheckedUpdateWithoutParticipantsInput = {
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  minParticipants?: Prisma.IntFieldUpdateOperationsInput | number
+  maxParticipants?: Prisma.IntFieldUpdateOperationsInput | number
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
   scoringLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultsPublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   projects?: Prisma.ProjectUncheckedUpdateManyWithoutHackathonNestedInput
@@ -719,7 +864,10 @@ export type HackathonCreateWithoutProjectsInput = {
   startDate: Date | string
   endDate: Date | string
   isActive?: boolean
+  minParticipants?: number
+  maxParticipants?: number
   scoringLockedAt?: Date | string | null
+  resultsPublishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   author: Prisma.UserCreateNestedOneWithoutAuthoredHackathonsInput
@@ -735,8 +883,11 @@ export type HackathonUncheckedCreateWithoutProjectsInput = {
   startDate: Date | string
   endDate: Date | string
   isActive?: boolean
+  minParticipants?: number
+  maxParticipants?: number
   authorId: string
   scoringLockedAt?: Date | string | null
+  resultsPublishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   participants?: Prisma.HackathonParticipantUncheckedCreateNestedManyWithoutHackathonInput
@@ -767,7 +918,10 @@ export type HackathonUpdateWithoutProjectsInput = {
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  minParticipants?: Prisma.IntFieldUpdateOperationsInput | number
+  maxParticipants?: Prisma.IntFieldUpdateOperationsInput | number
   scoringLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultsPublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   author?: Prisma.UserUpdateOneRequiredWithoutAuthoredHackathonsNestedInput
@@ -783,8 +937,11 @@ export type HackathonUncheckedUpdateWithoutProjectsInput = {
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  minParticipants?: Prisma.IntFieldUpdateOperationsInput | number
+  maxParticipants?: Prisma.IntFieldUpdateOperationsInput | number
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
   scoringLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultsPublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   participants?: Prisma.HackathonParticipantUncheckedUpdateManyWithoutHackathonNestedInput
@@ -799,7 +956,10 @@ export type HackathonCreateWithoutCriteriaInput = {
   startDate: Date | string
   endDate: Date | string
   isActive?: boolean
+  minParticipants?: number
+  maxParticipants?: number
   scoringLockedAt?: Date | string | null
+  resultsPublishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   author: Prisma.UserCreateNestedOneWithoutAuthoredHackathonsInput
@@ -815,8 +975,11 @@ export type HackathonUncheckedCreateWithoutCriteriaInput = {
   startDate: Date | string
   endDate: Date | string
   isActive?: boolean
+  minParticipants?: number
+  maxParticipants?: number
   authorId: string
   scoringLockedAt?: Date | string | null
+  resultsPublishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   participants?: Prisma.HackathonParticipantUncheckedCreateNestedManyWithoutHackathonInput
@@ -847,7 +1010,10 @@ export type HackathonUpdateWithoutCriteriaInput = {
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  minParticipants?: Prisma.IntFieldUpdateOperationsInput | number
+  maxParticipants?: Prisma.IntFieldUpdateOperationsInput | number
   scoringLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultsPublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   author?: Prisma.UserUpdateOneRequiredWithoutAuthoredHackathonsNestedInput
@@ -863,8 +1029,11 @@ export type HackathonUncheckedUpdateWithoutCriteriaInput = {
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  minParticipants?: Prisma.IntFieldUpdateOperationsInput | number
+  maxParticipants?: Prisma.IntFieldUpdateOperationsInput | number
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
   scoringLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultsPublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   participants?: Prisma.HackathonParticipantUncheckedUpdateManyWithoutHackathonNestedInput
@@ -879,7 +1048,10 @@ export type HackathonCreateWithoutJudgesInput = {
   startDate: Date | string
   endDate: Date | string
   isActive?: boolean
+  minParticipants?: number
+  maxParticipants?: number
   scoringLockedAt?: Date | string | null
+  resultsPublishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   author: Prisma.UserCreateNestedOneWithoutAuthoredHackathonsInput
@@ -895,8 +1067,11 @@ export type HackathonUncheckedCreateWithoutJudgesInput = {
   startDate: Date | string
   endDate: Date | string
   isActive?: boolean
+  minParticipants?: number
+  maxParticipants?: number
   authorId: string
   scoringLockedAt?: Date | string | null
+  resultsPublishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   participants?: Prisma.HackathonParticipantUncheckedCreateNestedManyWithoutHackathonInput
@@ -927,7 +1102,10 @@ export type HackathonUpdateWithoutJudgesInput = {
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  minParticipants?: Prisma.IntFieldUpdateOperationsInput | number
+  maxParticipants?: Prisma.IntFieldUpdateOperationsInput | number
   scoringLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultsPublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   author?: Prisma.UserUpdateOneRequiredWithoutAuthoredHackathonsNestedInput
@@ -943,8 +1121,11 @@ export type HackathonUncheckedUpdateWithoutJudgesInput = {
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  minParticipants?: Prisma.IntFieldUpdateOperationsInput | number
+  maxParticipants?: Prisma.IntFieldUpdateOperationsInput | number
   authorId?: Prisma.StringFieldUpdateOperationsInput | string
   scoringLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultsPublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   participants?: Prisma.HackathonParticipantUncheckedUpdateManyWithoutHackathonNestedInput
@@ -959,7 +1140,10 @@ export type HackathonCreateManyAuthorInput = {
   startDate: Date | string
   endDate: Date | string
   isActive?: boolean
+  minParticipants?: number
+  maxParticipants?: number
   scoringLockedAt?: Date | string | null
+  resultsPublishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -971,7 +1155,10 @@ export type HackathonUpdateWithoutAuthorInput = {
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  minParticipants?: Prisma.IntFieldUpdateOperationsInput | number
+  maxParticipants?: Prisma.IntFieldUpdateOperationsInput | number
   scoringLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultsPublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   participants?: Prisma.HackathonParticipantUpdateManyWithoutHackathonNestedInput
@@ -987,7 +1174,10 @@ export type HackathonUncheckedUpdateWithoutAuthorInput = {
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  minParticipants?: Prisma.IntFieldUpdateOperationsInput | number
+  maxParticipants?: Prisma.IntFieldUpdateOperationsInput | number
   scoringLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultsPublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   participants?: Prisma.HackathonParticipantUncheckedUpdateManyWithoutHackathonNestedInput
@@ -1003,7 +1193,10 @@ export type HackathonUncheckedUpdateManyWithoutAuthorInput = {
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  minParticipants?: Prisma.IntFieldUpdateOperationsInput | number
+  maxParticipants?: Prisma.IntFieldUpdateOperationsInput | number
   scoringLockedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  resultsPublishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -1073,8 +1266,11 @@ export type HackathonSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   startDate?: boolean
   endDate?: boolean
   isActive?: boolean
+  minParticipants?: boolean
+  maxParticipants?: boolean
   authorId?: boolean
   scoringLockedAt?: boolean
+  resultsPublishedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   author?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1092,8 +1288,11 @@ export type HackathonSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   startDate?: boolean
   endDate?: boolean
   isActive?: boolean
+  minParticipants?: boolean
+  maxParticipants?: boolean
   authorId?: boolean
   scoringLockedAt?: boolean
+  resultsPublishedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   author?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1106,8 +1305,11 @@ export type HackathonSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   startDate?: boolean
   endDate?: boolean
   isActive?: boolean
+  minParticipants?: boolean
+  maxParticipants?: boolean
   authorId?: boolean
   scoringLockedAt?: boolean
+  resultsPublishedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   author?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -1120,13 +1322,16 @@ export type HackathonSelectScalar = {
   startDate?: boolean
   endDate?: boolean
   isActive?: boolean
+  minParticipants?: boolean
+  maxParticipants?: boolean
   authorId?: boolean
   scoringLockedAt?: boolean
+  resultsPublishedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type HackathonOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "startDate" | "endDate" | "isActive" | "authorId" | "scoringLockedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["hackathon"]>
+export type HackathonOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "startDate" | "endDate" | "isActive" | "minParticipants" | "maxParticipants" | "authorId" | "scoringLockedAt" | "resultsPublishedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["hackathon"]>
 export type HackathonInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   author?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   participants?: boolean | Prisma.Hackathon$participantsArgs<ExtArgs>
@@ -1158,8 +1363,11 @@ export type $HackathonPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     startDate: Date
     endDate: Date
     isActive: boolean
+    minParticipants: number
+    maxParticipants: number
     authorId: string
     scoringLockedAt: Date | null
+    resultsPublishedAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["hackathon"]>
@@ -1596,8 +1804,11 @@ export interface HackathonFieldRefs {
   readonly startDate: Prisma.FieldRef<"Hackathon", 'DateTime'>
   readonly endDate: Prisma.FieldRef<"Hackathon", 'DateTime'>
   readonly isActive: Prisma.FieldRef<"Hackathon", 'Boolean'>
+  readonly minParticipants: Prisma.FieldRef<"Hackathon", 'Int'>
+  readonly maxParticipants: Prisma.FieldRef<"Hackathon", 'Int'>
   readonly authorId: Prisma.FieldRef<"Hackathon", 'String'>
   readonly scoringLockedAt: Prisma.FieldRef<"Hackathon", 'DateTime'>
+  readonly resultsPublishedAt: Prisma.FieldRef<"Hackathon", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"Hackathon", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Hackathon", 'DateTime'>
 }

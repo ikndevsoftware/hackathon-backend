@@ -16,11 +16,11 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 3 | Join flow | Already built | existing |
 | 4 | Platform plumbing | Already built | existing |
 | 5 | Project submissions | Slice 1 | done |
-| 6 | Judging and scoring | Slice 1 | in-progress |
-| 7 | Results and standings | Slice 1 | planned |
-| 8 | Admin access and event setup | Slice 2 | planned |
-| 9 | Join safeguards and capacity | Slice 2 | planned |
-| 10 | Email notifications | Slice 3 | planned |
+| 6 | Judging and scoring | Slice 1 | done |
+| 7 | Results and standings | Slice 1 | done |
+| 8 | Admin access and event setup | Slice 2 | done |
+| 9 | Join safeguards and capacity | Slice 2 | done |
+| 10 | Email notifications | Slice 3 | done |
 | 11 | Logging and error tracking | Slice 3 | planned |
 | 12 | Launch checks | Slice 3 | planned |
 
@@ -53,7 +53,7 @@ code in `src/module/project/`
   - [x] Publish, unpublish, delete, satisfies AC-8 and AC-9
   - [x] Hackathon delete block and smoke pass, satisfies AC-10 and AC-1 through AC-12
 
-### 6. Judging and scoring · in-progress
+### 6. Judging and scoring · done
 Organizers define criteria with weights, assign judges, and judges score each project. This closes the loop from a submission to a comparable score.
 **Done when:** an organizer sets criteria and judges, a judge scores every project once per criterion, and each project shows a weighted total.
 Spec: [0002](../specs/0002-judging-and-scoring/index.md)
@@ -66,29 +66,57 @@ code in `src/module/judging/`
   - [x] Freeze, lock, and delete guards, satisfies AC-3, AC-6, AC-13, AC-14, AC-15, AC-16
   - [x] Smoke pass, satisfies AC-1 through AC-17
 
-### 7. Results and standings · needs a decision
+### 7. Results and standings · done
 Organizers publish the final order so participants and organizers see winners and ranks. Results stay hidden until they are published.
 **Done when:** an organizer publishes results, participants see their rank and the winners, and nothing is visible before that.
-- [ ] Design it (spec): `/architect results and standings`
+Spec: [0003](../specs/0003-results-and-standings/index.md)
+code in `src/module/results/`
+- [x] Design it (spec): `/architect results and standings`
+- [x] Build it: `/develop results and standings`
+  - [x] Schema and shared scoring helper, satisfies AC-3 and AC-7
+  - [x] Author standings thread, satisfies AC-1, AC-2, AC-6, AC-7 and AC-9
+  - [x] Publish and participant results, satisfies AC-3, AC-4, AC-5, AC-6, AC-8, AC-10 and AC-11
+  - [x] Smoke pass, satisfies AC-1 through AC-11
 
 ## Slice 2: Run a real event
 
-### 8. Admin access and event setup · needs a decision
+### 8. Admin access and event setup · done
 Create the first admin without touching the database by hand, and let admins change roles safely.
 **Done when:** a fresh environment gets its first admin with one documented command, and an admin can promote or demote a user without being able to change their own role.
-- [ ] Design it (spec): `/architect admin access and event setup`
+Spec: [0004](../specs/0004-admin-access-and-event-setup/index.md)
+code in `src/module/user/` and `prisma/seed.ts`
+- [x] Design it (spec): `/architect admin access and event setup`
+- [x] Build it: `/develop admin access and event setup`
+  - [x] Seed the first admin and cover its failure cases, satisfies AC-1 through AC-5
+  - [x] Role change endpoint, safety rules, and log line, satisfies AC-6 through AC-12 and AC-14
+  - [x] Read surface, docs, and smoke pass, satisfies AC-13
 
-### 9. Join safeguards and capacity · needs a decision
+### 9. Join safeguards and capacity · done
 Enforce the planned participant bounds and the event dates, so a real event fills correctly and no one joins too early or too late.
 **Done when:** joining honors the 40 to 100 bounds, a full event returns a clear message, joining before the start is rejected, a participant can leave before the start, and an admin can list participants.
-- [ ] Design it (spec): `/architect join safeguards and capacity`
+Spec: [0005](../specs/0005-join-safeguards-and-capacity/index.md)
+code in `src/module/hackathon/`
+- [x] Design it (spec): `/architect join safeguards and capacity`
+- [x] Build it: `/develop join safeguards and capacity`
+  - [x] Schema, DTO bounds, and reads, satisfies AC-1 and AC-2
+  - [x] Capacity aware join with full and race rules, satisfies AC-3 through AC-6 and AC-13
+  - [x] Leave and rejoin, satisfies AC-7 through AC-11
+  - [x] Admin roster and smoke pass including lower max, satisfies AC-12 and AC-14
 
 ## Slice 3: Communications and operations
 
-### 10. Email notifications · needs a decision
+### 10. Email notifications · done
 Send the account and event emails a real event needs, so people can verify, reset, and know what is next.
 **Done when:** a new user verifies their email, a user resets a password, and participants get a submission confirmation and a results message, with send failures logged.
-- [ ] Design it (spec): `/architect email notifications`
+Spec: [0006](../specs/0006-email-notifications/index.md)
+code in `src/lib/mail/`, `src/lib/auth/auth.ts`, and the hackathon, project, and results services
+- [x] Design it (spec): `/architect email notifications`
+- [x] Build it: `/develop email notifications`
+  - [x] Mail foundation: transport, templates, global module, console fallback and env check, satisfies AC-9 and AC-10
+  - [x] Account mail: wire verification and reset through Better Auth, satisfies AC-1, AC-2 and AC-11
+  - [x] Event mail on join and publish: publishedAt migration, join confirmation, submission confirmation, admin notices, satisfies AC-3, AC-4, AC-5 and AC-6
+  - [x] Results mail with rank, satisfies AC-7
+  - [x] Failure logging, no duplicate checks, and smoke pass, satisfies AC-8
 
 ### 11. Logging and error tracking · needs a decision
 Give every request a structured log and send unexpected errors to a tracker, so problems on event day are visible fast.
@@ -112,6 +140,8 @@ Out of scope for this pass, kept so the plan stays honest.
 - **Legal pages**: privacy and terms · needs a decision
 - **Accessibility review**: keyboard and screen reader pass · needs a decision
 - **Internationalization**: more than one language · needs a decision
+- **Email retries and a durable outbox**: resend with retry if lost mail becomes a real problem · needs a decision
+- **Email preferences and unsubscribe**: only if event mail grows beyond transactional notices · needs a decision
 - **Payments**: paid organizer plans or a fee per event · needs a decision · GA
 
 ## Legend

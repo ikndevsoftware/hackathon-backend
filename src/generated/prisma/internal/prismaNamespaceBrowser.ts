@@ -145,8 +145,11 @@ export const HackathonScalarFieldEnum = {
   startDate: 'startDate',
   endDate: 'endDate',
   isActive: 'isActive',
+  minParticipants: 'minParticipants',
+  maxParticipants: 'maxParticipants',
   authorId: 'authorId',
   scoringLockedAt: 'scoringLockedAt',
+  resultsPublishedAt: 'resultsPublishedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -173,6 +176,7 @@ export const ProjectScalarFieldEnum = {
   repoUrl: 'repoUrl',
   demoUrl: 'demoUrl',
   status: 'status',
+  publishedAt: 'publishedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

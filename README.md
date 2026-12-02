@@ -80,6 +80,26 @@ Work through these in order.
 $ pnpm install
 ```
 
+Copy `.env.example` to `.env` and fill in the values before you start.
+
+## Create the first admin
+
+A fresh database has no admin. Create one with a single documented command, no manual database edits:
+
+```bash
+$ ADMIN_EMAIL=admin@example.com ADMIN_PASSWORD=change-me-min-8-chars pnpm db:seed
+```
+
+The seed reads three environment values:
+
+- `ADMIN_EMAIL` (required): the admin email.
+- `ADMIN_PASSWORD` (required, at least 8 characters): the admin password.
+- `ADMIN_NAME` (optional, default `Admin`): the admin display name.
+
+The command is safe to run more than once. When an admin already exists it changes nothing and exits with success. When `ADMIN_EMAIL` or `ADMIN_PASSWORD` is missing, the password is too short, or the email already belongs to a non admin user, it exits with a non zero code and a clear message, and creates nothing.
+
+Once you have an admin, use `PATCH /user/:id/role` to promote or demote other users. An admin cannot change their own role or demote the last remaining admin, and demoting an admin revokes that user's sessions.
+
 ## Compile and run the project
 
 ```bash
