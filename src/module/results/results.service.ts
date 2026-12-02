@@ -6,6 +6,7 @@ import {
 } from '@nestjs/common';
 import { computeProjectScore } from '../../common/scoring/scoring.js';
 import { PrismaService } from '../../lib/database/prisma.service.js';
+import { MailService } from '../../lib/mail/mail.service.js';
 import { rankProjects } from './ranking.js';
 
 interface RowBase {
@@ -13,6 +14,7 @@ interface RowBase {
   userId: string;
   title: string;
   ownerName: string;
+  email: string;
   total: number | null;
   incomplete: boolean;
 }
@@ -21,7 +23,10 @@ const WINNER_RANK_LIMIT = 3;
 
 @Injectable()
 export class ResultsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly mail: MailService,
+  ) {}
 
   async publishResults(hackathonId: string, userId: string) {
     const hackathon = await this.requireHackathon(hackathonId);
@@ -47,7 +52,31 @@ export class ResultsService {
       },
     });
 
-    return this.requireHackathon(hackathonId);
+    const updated = await this.requireHackathon(hackathonId);
+    void this.dispatchResultsMail(updated.name, hackathonId);
+
+    return updated;
+  }
+
+  private async dispatchResultsMail(hackathonName: string, hackathonId: string) {
+    try {
+      const rows = await this.loadRankedRows(hackathonId);
+
+      this.mail.sendResults({
+        hackathonName,
+        recipients: rows.map((row) => ({
+          id: row.userId,
+          email: row.email,
+          name: row.ownerName,
+          projectTitle: row.title,
+          rank: row.rank,
+        })),
+      });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+
+      console.error(`[mail] failed type=results error=${message}`);
+    }
   }
 
   async getStandings(hackathonId: string, userId: string) {
@@ -137,6 +166,7 @@ export class ResultsService {
           user: {
             select: {
               name: true,
+              email: true,
             },
           },
           scores: {
@@ -164,6 +194,7 @@ export class ResultsService {
         userId: project.userId,
         title: project.title,
         ownerName: project.user.name,
+        email: project.user.email,
         total,
         incomplete,
       };

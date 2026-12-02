@@ -20,7 +20,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 7 | Results and standings | Slice 1 | done |
 | 8 | Admin access and event setup | Slice 2 | done |
 | 9 | Join safeguards and capacity | Slice 2 | done |
-| 10 | Email notifications | Slice 3 | planned |
+| 10 | Email notifications | Slice 3 | done |
 | 11 | Logging and error tracking | Slice 3 | planned |
 | 12 | Launch checks | Slice 3 | planned |
 
@@ -105,10 +105,18 @@ code in `src/module/hackathon/`
 
 ## Slice 3: Communications and operations
 
-### 10. Email notifications · needs a decision
+### 10. Email notifications · done
 Send the account and event emails a real event needs, so people can verify, reset, and know what is next.
 **Done when:** a new user verifies their email, a user resets a password, and participants get a submission confirmation and a results message, with send failures logged.
-- [ ] Design it (spec): `/architect email notifications`
+Spec: [0006](../specs/0006-email-notifications/index.md)
+code in `src/lib/mail/`, `src/lib/auth/auth.ts`, and the hackathon, project, and results services
+- [x] Design it (spec): `/architect email notifications`
+- [x] Build it: `/develop email notifications`
+  - [x] Mail foundation: transport, templates, global module, console fallback and env check, satisfies AC-9 and AC-10
+  - [x] Account mail: wire verification and reset through Better Auth, satisfies AC-1, AC-2 and AC-11
+  - [x] Event mail on join and publish: publishedAt migration, join confirmation, submission confirmation, admin notices, satisfies AC-3, AC-4, AC-5 and AC-6
+  - [x] Results mail with rank, satisfies AC-7
+  - [x] Failure logging, no duplicate checks, and smoke pass, satisfies AC-8
 
 ### 11. Logging and error tracking · needs a decision
 Give every request a structured log and send unexpected errors to a tracker, so problems on event day are visible fast.
@@ -132,6 +140,8 @@ Out of scope for this pass, kept so the plan stays honest.
 - **Legal pages**: privacy and terms · needs a decision
 - **Accessibility review**: keyboard and screen reader pass · needs a decision
 - **Internationalization**: more than one language · needs a decision
+- **Email retries and a durable outbox**: resend with retry if lost mail becomes a real problem · needs a decision
+- **Email preferences and unsubscribe**: only if event mail grows beyond transactional notices · needs a decision
 - **Payments**: paid organizer plans or a fee per event · needs a decision · GA
 
 ## Legend

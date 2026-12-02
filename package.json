@@ -41,6 +41,7 @@
     "dotenv": "^18.0.10",
     "pg": "^8.23.1",
     "reflect-metadata": "^0.2.2",
+    "resend": "^6.41.0",
     "rxjs": "^7.8.1",
     "skills": "github:better-auth/skills"
   },

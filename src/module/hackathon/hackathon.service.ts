@@ -6,6 +6,7 @@ import {
 } from '@nestjs/common';
 import { Prisma } from '../../generated/prisma/client.js';
 import { PrismaService } from '../../lib/database/prisma.service.js';
+import { MailService } from '../../lib/mail/mail.service.js';
 import { CreateHackathonDto } from './dto/create-hackathon.dto.js';
 import { UpdateHackathonDto } from './dto/update-hackathon.dto.js';
 
@@ -32,7 +33,10 @@ const TRANSACTION_TIMEOUT_MS = 10000;
 
 @Injectable()
 export class HackathonService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly mail: MailService,
+  ) {}
 
   create(dto: CreateHackathonDto, authorId: string) {
     const minParticipants = dto.minParticipants ?? DEFAULT_MIN_PARTICIPANTS;
@@ -64,7 +68,7 @@ export class HackathonService {
 
   async join(hackathonId: string, userId: string) {
     try {
-      return await this.withSerializableTransaction(async (tx) => {
+      const outcome = await this.withSerializableTransaction(async (tx) => {
         const hackathon = await tx.hackathon.findUnique({
           where: { id: hackathonId },
         });
@@ -119,13 +123,23 @@ export class HackathonService {
           throw new ConflictException('This hackathon is full');
         }
 
-        return tx.hackathonParticipant.create({
+        const participant = await tx.hackathonParticipant.create({
           data: {
             hackathonId,
             userId,
           },
         });
+
+        return {
+          participant,
+          hackathonName: hackathon.name,
+          becameFull: participantCount + 1 === hackathon.maxParticipants,
+        };
       });
+
+      void this.dispatchJoinMail(outcome, userId);
+
+      return outcome.participant;
     } catch (error) {
       if (
         error instanceof Prisma.PrismaClientKnownRequestError &&
@@ -135,6 +149,49 @@ export class HackathonService {
       }
 
       throw error;
+    }
+  }
+
+  private async dispatchJoinMail(
+    outcome: {
+      participant: { id: string };
+      hackathonName: string;
+      becameFull: boolean;
+    },
+    userId: string,
+  ) {
+    try {
+      const user = await this.prisma.user.findUnique({
+        where: { id: userId },
+        select: { id: true, name: true, email: true },
+      });
+
+      if (user) {
+        this.mail.sendJoinConfirmation({
+          to: user.email,
+          userId: user.id,
+          name: user.name,
+          hackathonName: outcome.hackathonName,
+        });
+      }
+
+      if (outcome.becameFull) {
+        const admins = await this.prisma.user.findMany({
+          where: { role: 'ADMIN' },
+          select: { id: true, email: true },
+        });
+
+        this.mail.notifyAdminsEventFull({
+          admins,
+          hackathonName: outcome.hackathonName,
+        });
+      }
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+
+      console.error(
+        `[mail] failed type=join-confirmation userId=${userId} error=${message}`,
+      );
     }
   }
 
