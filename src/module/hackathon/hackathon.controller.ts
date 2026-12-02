@@ -41,6 +41,19 @@ export class HackathonController {
     return this.hackathonService.join(id, session.user.id);
   }
 
+  @Delete(':id/join')
+  @Roles(['PARTICIPANT'])
+  @ResponseMessage('Hackathon left successfully')
+  leave(@Param('id') id: string, @Session() session: UserSession) {
+    return this.hackathonService.leave(id, session.user.id);
+  }
+
+  @Get(':id/participants')
+  @Roles(['ADMIN'])
+  findParticipants(@Param('id') id: string) {
+    return this.hackathonService.findParticipants(id);
+  }
+
   @Get()
   findAll() {
     return this.hackathonService.findAll();

@@ -98,6 +98,8 @@ model Hackathon {
   startDate       DateTime
   endDate         DateTime
   isActive        Boolean                @default(false)
+  minParticipants Int                    @default(40)
+  maxParticipants Int                    @default(100)
   authorId        String
   author          User                   @relation(fields: [authorId], references: [id], onDelete: Cascade)
   participants    HackathonParticipant[]

@@ -2,9 +2,11 @@ import { Type } from 'class-transformer';
 import {
   IsBoolean,
   IsDate,
+  IsInt,
   IsOptional,
   IsString,
   MaxLength,
+  Min,
   MinDate,
   MinLength,
 } from 'class-validator';
@@ -33,4 +35,16 @@ export class CreateHackathonDto {
   @IsOptional()
   @IsBoolean()
   isActive?: boolean;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1, { message: 'minParticipants must be at least 1' })
+  minParticipants?: number;
+
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1, { message: 'maxParticipants must be at least 1' })
+  maxParticipants?: number;
 }
