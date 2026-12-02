@@ -471,14 +471,6 @@ export type CriterionUncheckedUpdateManyWithoutHackathonNestedInput = {
   deleteMany?: Prisma.CriterionScalarWhereInput | Prisma.CriterionScalarWhereInput[]
 }
 
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type CriterionCreateNestedOneWithoutScoresInput = {
   create?: Prisma.XOR<Prisma.CriterionCreateWithoutScoresInput, Prisma.CriterionUncheckedCreateWithoutScoresInput>
   connectOrCreate?: Prisma.CriterionCreateOrConnectWithoutScoresInput
