@@ -22,7 +22,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 9 | Join safeguards and capacity | Slice 2 | done |
 | 10 | Email notifications | Slice 3 | done |
 | 11 | Logging and error tracking | Slice 3 | done |
-| 12 | Launch checks | Slice 3 | in-progress |
+| 12 | Launch checks | Slice 3 | done |
 
 ## Already built
 
@@ -129,15 +129,16 @@ Spec: [0007](../specs/0007-logging-and-error-tracking/index.md)
   - [x] Redaction helper, replace every `console` call, and lint enforcement, satisfies AC-4, AC-7, AC-8
 code in `src/common/logging/`, `src/common/interceptors/`, `src/common/filters/`, `src/lib/observe/`, and `src/main.ts`
 
-### 12. Launch checks · in-progress
+### 12. Launch checks · done
 Close the gaps between a working API and a safe public one before the event.
 **Done when:** a missing environment value stops startup, Arcjet runs `LIVE` after the dry run review, CORS and security headers are set, and a health endpoint reports ready.
 Spec: [0008](../specs/0008-launch-checks/index.md)
-- [ ] Build it: `/develop launch checks`
-  - [ ] Config validation and Arcjet LIVE, satisfies AC-1, AC-2, AC-3 and AC-9
-  - [ ] Security headers and CORS, satisfies AC-4 and AC-5
-  - [ ] Health and readiness with Arcjet skip, satisfies AC-6, AC-7 and AC-8
-  - [ ] Env docs and smoke pass, satisfies AC-1 through AC-9
+code in `src/lib/config/`, `src/module/health/`, `src/common/guards/`, and `src/main.ts`
+- [x] Build it: `/develop launch checks`
+  - [x] Config validation and Arcjet LIVE, satisfies AC-1, AC-2, AC-3 and AC-9
+  - [x] Security headers and CORS, satisfies AC-4 and AC-5
+  - [x] Health and readiness with Arcjet skip, satisfies AC-6, AC-7 and AC-8
+  - [x] Env docs and smoke pass, satisfies AC-1 through AC-9
 
 ## Deferred
 

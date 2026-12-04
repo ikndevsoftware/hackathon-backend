@@ -14,6 +14,7 @@ import {
   resolveRequestId,
   type RequestIdentity,
 } from '../logging/log-fields.js';
+import { isHealthPath } from '../http/health-paths.js';
 
 const AUTH_BASE_PATH = '/api/auth';
 
@@ -67,6 +68,16 @@ export class AllExceptionsFilter implements ExceptionFilter {
     // Better Auth owns the shape of its own routes; do not wrap them. Report
     // and log first so auth failures still reach Observe and the log line.
     if (path === AUTH_BASE_PATH || path.startsWith(`${AUTH_BASE_PATH}/`)) {
+      const body =
+        exception instanceof HttpException
+          ? exception.getResponse()
+          : { statusCode: status, message: 'Internal server error' };
+
+      response.status(status).json(body);
+      return;
+    }
+
+    if (isHealthPath(path)) {
       const body =
         exception instanceof HttpException
           ? exception.getResponse()
