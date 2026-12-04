@@ -2,9 +2,11 @@ import {
   BadRequestException,
   ConflictException,
   Injectable,
+  Logger,
   NotFoundException,
 } from '@nestjs/common';
 import { Prisma } from '../../generated/prisma/client.js';
+import { redact } from '../../common/logging/log-fields.js';
 import { PrismaService } from '../../lib/database/prisma.service.js';
 import { MailService } from '../../lib/mail/mail.service.js';
 import { CreateHackathonDto } from './dto/create-hackathon.dto.js';
@@ -33,6 +35,8 @@ const TRANSACTION_TIMEOUT_MS = 10000;
 
 @Injectable()
 export class HackathonService {
+  private readonly logger = new Logger(HackathonService.name);
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly mail: MailService,
@@ -137,6 +141,10 @@ export class HackathonService {
         };
       });
 
+      this.logger.log(
+        redact({ event: 'hackathon.joined', hackathonId, userId }),
+      );
+
       void this.dispatchJoinMail(outcome, userId);
 
       return outcome.participant;
@@ -189,8 +197,13 @@ export class HackathonService {
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
 
-      console.error(
-        `[mail] failed type=join-confirmation userId=${userId} error=${message}`,
+      this.logger.error(
+        redact({
+          event: 'mail.failed',
+          mailType: 'join-confirmation',
+          userId,
+          error: message,
+        }),
       );
     }
   }

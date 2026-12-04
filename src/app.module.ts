@@ -15,6 +15,7 @@ import {
 } from './lib/arcjet/arcjet.rules.js';
 import { PrismaModule } from './lib/database/prisma.module.js';
 import { MailModule } from './lib/mail/mail.module.js';
+import { ObserveModule } from './lib/observe/observe.module.js';
 import { HackathonModule } from './module/hackathon/hackathon.module.js';
 import { JudgingModule } from './module/judging/judging.module.js';
 import { ProjectModule } from './module/project/project.module.js';
@@ -26,6 +27,7 @@ const arcjetMode: ArcjetMode =
 
 @Module({
   imports: [
+    ObserveModule,
     ArcjetModule.forRoot({
       isGlobal: true,
       key: process.env.ARCJET_KEY!,
