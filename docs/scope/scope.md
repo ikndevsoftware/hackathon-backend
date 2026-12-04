@@ -21,8 +21,8 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 8 | Admin access and event setup | Slice 2 | done |
 | 9 | Join safeguards and capacity | Slice 2 | done |
 | 10 | Email notifications | Slice 3 | done |
-| 11 | Logging and error tracking | Slice 3 | planned |
-| 12 | Launch checks | Slice 3 | planned |
+| 11 | Logging and error tracking | Slice 3 | done |
+| 12 | Launch checks | Slice 3 | done |
 
 ## Already built
 
@@ -118,15 +118,27 @@ code in `src/lib/mail/`, `src/lib/auth/auth.ts`, and the hackathon, project, and
   - [x] Results mail with rank, satisfies AC-7
   - [x] Failure logging, no duplicate checks, and smoke pass, satisfies AC-8
 
-### 11. Logging and error tracking · needs a decision
+### 11. Logging and error tracking · done
 Give every request a structured log and send unexpected errors to a tracker, so problems on event day are visible fast.
 **Done when:** errors reach the tracker with request context, and the main flows produce searchable logs without leaking secrets.
-- [ ] Design it (spec): `/architect logging and error tracking`
+Spec: [0007](../specs/0007-logging-and-error-tracking/index.md)
+- [x] Design it (spec): `/architect logging and error tracking`
+- [x] Build it: `/develop logging and error tracking`
+  - [x] Request log line, request id, and error wrapper shape, satisfies AC-1, AC-2, AC-3, AC-5
+  - [x] Observe module with console mode locally and startup stop in production, satisfies AC-6, AC-9
+  - [x] Redaction helper, replace every `console` call, and lint enforcement, satisfies AC-4, AC-7, AC-8
+code in `src/common/logging/`, `src/common/interceptors/`, `src/common/filters/`, `src/lib/observe/`, and `src/main.ts`
 
-### 12. Launch checks
+### 12. Launch checks · done
 Close the gaps between a working API and a safe public one before the event.
 **Done when:** a missing environment value stops startup, Arcjet runs `LIVE` after the dry run review, CORS and security headers are set, and a health endpoint reports ready.
-- [ ] Build it: `/develop launch checks`
+Spec: [0008](../specs/0008-launch-checks/index.md)
+code in `src/lib/config/`, `src/module/health/`, `src/common/guards/`, and `src/main.ts`
+- [x] Build it: `/develop launch checks`
+  - [x] Config validation and Arcjet LIVE, satisfies AC-1, AC-2, AC-3 and AC-9
+  - [x] Security headers and CORS, satisfies AC-4 and AC-5
+  - [x] Health and readiness with Arcjet skip, satisfies AC-6, AC-7 and AC-8
+  - [x] Env docs and smoke pass, satisfies AC-1 through AC-9
 
 ## Deferred
 

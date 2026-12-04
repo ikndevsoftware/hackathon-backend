@@ -2,8 +2,10 @@ import {
   ConflictException,
   ForbiddenException,
   Injectable,
+  Logger,
   NotFoundException,
 } from '@nestjs/common';
+import { redact } from '../../common/logging/log-fields.js';
 import { computeProjectScore } from '../../common/scoring/scoring.js';
 import { PrismaService } from '../../lib/database/prisma.service.js';
 import { MailService } from '../../lib/mail/mail.service.js';
@@ -23,6 +25,8 @@ const WINNER_RANK_LIMIT = 3;
 
 @Injectable()
 export class ResultsService {
+  private readonly logger = new Logger(ResultsService.name);
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly mail: MailService,
@@ -52,6 +56,10 @@ export class ResultsService {
       },
     });
 
+    this.logger.log(
+      redact({ event: 'results.published', hackathonId, userId }),
+    );
+
     const updated = await this.requireHackathon(hackathonId);
     void this.dispatchResultsMail(updated.name, hackathonId);
 
@@ -75,7 +83,13 @@ export class ResultsService {
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
 
-      console.error(`[mail] failed type=results error=${message}`);
+      this.logger.error(
+        redact({
+          event: 'mail.failed',
+          mailType: 'results',
+          error: message,
+        }),
+      );
     }
   }
 
