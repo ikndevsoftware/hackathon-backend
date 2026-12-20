@@ -1,7 +1,7 @@
 # 0005. Guard the join flow with capacity and date limits
 
 **Date**: 2026-12-01
-**Status**: In Progress
+**Status**: Accepted
 
 ## Summary
 

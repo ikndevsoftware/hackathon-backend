@@ -3,9 +3,11 @@ import {
   ConflictException,
   ForbiddenException,
   Injectable,
+  Logger,
   NotFoundException,
 } from '@nestjs/common';
 import { Prisma } from '../../generated/prisma/client.js';
+import { redact } from '../../common/logging/log-fields.js';
 import { PrismaService } from '../../lib/database/prisma.service.js';
 import { MailService } from '../../lib/mail/mail.service.js';
 import { CreateProjectDto } from './dto/create-project.dto.js';
@@ -23,6 +25,8 @@ const projectInclude = {
 
 @Injectable()
 export class ProjectService {
+  private readonly logger = new Logger(ProjectService.name);
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly mail: MailService,
@@ -55,7 +59,7 @@ export class ProjectService {
     }
 
     try {
-      return await this.prisma.project.create({
+      const project = await this.prisma.project.create({
         data: {
           hackathonId,
           userId,
@@ -66,6 +70,17 @@ export class ProjectService {
         },
         include: projectInclude,
       });
+
+      this.logger.log(
+        redact({
+          event: 'project.submitted',
+          projectId: project.id,
+          hackathonId,
+          userId,
+        }),
+      );
+
+      return project;
     } catch (error) {
       if (
         error instanceof Prisma.PrismaClientKnownRequestError &&
@@ -150,6 +165,15 @@ export class ProjectService {
       include: projectInclude,
     });
 
+    this.logger.log(
+      redact({
+        event: 'project.published',
+        projectId,
+        hackathonId,
+        userId,
+      }),
+    );
+
     if (isFirstPublish) {
       void this.dispatchPublishMail(project, existing.hackathon.name);
     }
@@ -186,8 +210,13 @@ export class ProjectService {
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
 
-      console.error(
-        `[mail] failed type=submission-confirmation userId=${project.user.id} error=${message}`,
+      this.logger.error(
+        redact({
+          event: 'mail.failed',
+          mailType: 'submission-confirmation',
+          userId: project.user.id,
+          error: message,
+        }),
       );
     }
   }

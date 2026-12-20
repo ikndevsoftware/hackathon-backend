@@ -7,6 +7,7 @@ import {
 import { Reflector } from '@nestjs/core';
 import { Observable, map } from 'rxjs';
 import { RESPONSE_MESSAGE_KEY } from '../decorators/response-message.decorator.js';
+import { isHealthPath } from '../http/health-paths.js';
 
 export interface ApiResponse<T> {
   statusCode: number;
@@ -26,7 +27,7 @@ export class ResponseInterceptor implements NestInterceptor {
       .getRequest<{ originalUrl?: string; url?: string }>();
 
     const path = request.originalUrl ?? request.url ?? '';
-    if (path.startsWith(AUTH_BASE_PATH)) {
+    if (path.startsWith(AUTH_BASE_PATH) || isHealthPath(path)) {
       return next.handle();
     }
 

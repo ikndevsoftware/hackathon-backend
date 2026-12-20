@@ -2,7 +2,7 @@
 
 ## Overview
 
-Shared infrastructure integrations: database access through Prisma, authentication through Better Auth, and request protection through Arcjet. Each integration is a global module or a standalone config file, imported once in `AppModule`.
+Shared infrastructure integrations: database access through Prisma, authentication through Better Auth, request protection through Arcjet, and observability through NestJS Observe. Each integration is a global module or a standalone config file, imported once in `AppModule`.
 
 ## Key files
 
@@ -12,6 +12,7 @@ Shared infrastructure integrations: database access through Prisma, authenticati
 | `database/prisma.service.ts` | `PrismaService`, a `PrismaClient` using the `pg` driver adapter |
 | `auth/auth.ts` | The Better Auth instance passed to `AuthModule.forRoot` |
 | `arcjet/arcjet.rules.ts` | Builds the Arcjet rules and picks `LIVE` or `DRY_RUN` from `ARCJET_MODE` |
+| `observe/observe.module.ts` | Global NestJS Observe module, console mode outside production, startup stop when keys are missing in production |
 
 ## Conventions
 
@@ -19,6 +20,7 @@ Shared infrastructure integrations: database access through Prisma, authenticati
 - `auth/auth.ts` is the one exception: Better Auth needs a client outside the Nest container, so it builds its own `PrismaClient`.
 - Keep the generated client at `src/generated/prisma` so it stays inside `rootDir`. Never edit those files, run `pnpm db:generate` instead.
 - Arcjet mode comes from `ARCJET_MODE`; any value other than `LIVE` falls back to `DRY_RUN`.
+- Observe is enabled only when `NODE_ENV=production`; set `OBSERVE_APP_KEY` and `OBSERVE_APP_SECRET` or startup throws. Outside production it logs to console and sends nothing.
 
 ## Gotchas
 

@@ -8,6 +8,7 @@ import {
 import { PrismaService } from '../../lib/database/prisma.service.js';
 import { Prisma } from '../../generated/prisma/client.js';
 import { Role } from '../../generated/prisma/enums.js';
+import { redact } from '../../common/logging/log-fields.js';
 
 const publicUserSelect = {
   id: true,
@@ -100,7 +101,12 @@ export class UserService {
     });
 
     this.logger.log(
-      `Role changed: actor ${actorId} set user ${targetId} to ${role}`,
+      redact({
+        event: 'user.role_changed',
+        actorId,
+        targetUserId: targetId,
+        role,
+      }),
     );
 
     return updated;

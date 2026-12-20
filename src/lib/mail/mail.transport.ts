@@ -1,4 +1,8 @@
+import { Logger } from '@nestjs/common';
 import { Resend } from 'resend';
+import { redact } from '../../common/logging/log-fields.js';
+
+const logger = new Logger('MailTransport');
 
 export type MailType =
   | 'verification'
@@ -39,8 +43,8 @@ export const sendMail = async (mail: OutgoingMail): Promise<void> => {
   const apiKey = process.env.RESEND_API_KEY;
 
   if (!apiKey) {
-    console.log(
-      `[mail] console fallback type=${mail.type} to=${mail.to} subject="${mail.subject}"`,
+    logger.log(
+      redact({ event: 'mail.console_fallback', mailType: mail.type }),
     );
     return;
   }
@@ -71,8 +75,13 @@ export const sendMailSafely = async (
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
 
-    console.error(
-      `[mail] failed type=${mail.type} userId=${userId} error=${message}`,
+    logger.error(
+      redact({
+        event: 'mail.failed',
+        mailType: mail.type,
+        userId,
+        error: message,
+      }),
     );
   }
 };

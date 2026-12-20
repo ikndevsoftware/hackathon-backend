@@ -126,6 +126,23 @@ $ pnpm run test:e2e
 $ pnpm run test:cov
 ```
 
+## Production settings
+
+In production (`NODE_ENV=production`) startup validates the environment before the app loads. It stops with a nonzero exit when any of these is missing or empty:
+
+`DATABASE_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `ARCJET_KEY`, `ARCJET_MODE`, `RESEND_API_KEY`, `MAIL_FROM`, `OBSERVE_APP_KEY`, `OBSERVE_APP_SECRET`, `CORS_ORIGINS`.
+
+The error lists the names only, never the values. Startup also stops unless `ARCJET_MODE=LIVE`. Before the first production deploy, review the dry run decisions in the Arcjet console, then set `ARCJET_MODE=LIVE`. Outside production none of these checks run, so local work is unchanged.
+
+`CORS_ORIGINS` is a comma separated list of browser origins allowed with credentials. When it is unset outside production, `http://localhost:5173` and `http://localhost:3000` are allowed.
+
+Every response carries the helmet default security headers and no `x-powered-by`. `Strict-Transport-Security` appears only in production.
+
+Two public endpoints let a load balancer or monitor check the service without a session or an Arcjet decision:
+
+- `GET /health` returns `{"status":"ok"}` while the process runs.
+- `GET /ready` returns `{"status":"ok"}` when the database answers, or 503 with `{"status":"error","checks":{"database":"down"}}` when it does not.
+
 ## Deployment
 
 When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
